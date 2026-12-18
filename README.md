@@ -1,14 +1,14 @@
 # loon-plugins
 
-Loon 插件集合。
+Loon 3.5+ 实用插件集合。
 
-## 本地回环（LocalDevVPN 替代）
+---
+
+## 1. 本地回环（LocalDevVPN 替代）
 
 适用于支持 `[IP Rewrite]` 与 `include-tun` 的 **Loon 3.5.3 (Build 1007+)**，用于替代 LocalDevVPN（适配 SideStore、LiveContainer、StikDebug 等本机开发/侧载工具）。
 
-### 导入链接
-
-- **插件 Raw URL（在 Loon 中手动添加）**：
+- **Raw URL（Loon 中复制导入）**：
   ```
   https://raw.githubusercontent.com/7QUcc/loon-plugins/main/LocalDevLoopback.lpx
   ```
@@ -18,8 +18,28 @@ Loon 插件集合。
   ```
 
 ### 使用说明
-
 1. 导入并启用插件后，**重新开关一次 Loon 主开关**使 TUN 路由生效。
 2. 如 SideStore 设置中有 `Connection Config` → `Use Local VPN`，请关闭并将 `Device IP` 设为 `10.7.0.1`。
-3. 如主配置启用了 `include-all-networks` 导致回环失败，建议关闭后重试。
-4. 注意不要升级到已移除 `[IP Rewrite]` 的 Loon 3.5.4+ 版本。
+3. 注意不要升级到已移除 `[IP Rewrite]` 的 Loon 3.5.4+ 版本。
+
+---
+
+## 2. IP 质量检测
+
+适用于 **Loon 3.5.1 (Build 983)+**（采用新版统一 Script 语法与强类型 `[Argument]` 控件），支持在任意节点详情页直接检测该节点的真实出口质量。
+
+- **Raw URL（Loon 中复制导入）**：
+  ```
+  https://raw.githubusercontent.com/7QUcc/loon-plugins/main/IPQualityCheck.lpx
+  ```
+- **Loon 一键导入（iOS Safari 打开）**：
+  ```
+  loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2F7QUcc%2Floon-plugins%2Fmain%2FIPQualityCheck.lpx
+  ```
+
+### 核心功能
+- **纯净度与属性**：通过 IPPure + ip-api 双源交叉检测欺诈风险分（0–100）、住宅/机房 IP、原生/广播 IP 与位置/ASN（离线辅以 Loon 本地 GeoIP/ASN 库）。
+- **IPv6 出站检测**：检测当前节点是否具备真实 IPv6 出口。
+- **AI 与流媒体解锁**：并发测试 ChatGPT、Claude、Gemini、Netflix（区分完整解锁与仅自制剧）、YouTube Premium（含送中识别）。
+- **可选深度风控**：在插件参数中选填免费 [ipapi.is](https://ipapi.is/) Key（1000 次/天）可额外显示 VPN 服务名、Tor、Proxy、Abuser 标记与滥用指数。
+- **隐私打码 & 网络切换通知**：支持截图前一键隐藏 IP 中间段；可选开启切换 Wi-Fi/蜂窝时自动通知当前出口 IP。
