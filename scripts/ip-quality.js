@@ -252,7 +252,7 @@ function readPolicySnapshot(watchPolicy) {
   }
 
   const selectMap = Object.assign({}, cfg.policy_select || {});
-  if (Object.keys(selectMap).length === 0 && Array.isArray(cfg.all_policy_groups)) {
+  if (Array.isArray(cfg.all_policy_groups)) {
     const getSel =
       typeof $config.getSelectedPolicy === "function"
         ? $config.getSelectedPolicy.bind($config)
@@ -261,10 +261,12 @@ function readPolicySnapshot(watchPolicy) {
           : null;
     if (getSel) {
       cfg.all_policy_groups.forEach((g) => {
-        try {
-          const v = getSel(g);
-          if (v) selectMap[g] = String(v);
-        } catch (_) {}
+        if (!selectMap[g]) {
+          try {
+            const v = getSel(g);
+            if (v) selectMap[g] = String(v);
+          } catch (_) {}
+        }
       });
     }
   }
@@ -935,6 +937,7 @@ async function main() {
       if (typeof $persistentStore !== "undefined") {
         $persistentStore.write(JSON.stringify(currSnap), STORE_KEY_NODE_SNAPSHOT);
       }
+      console.log("[IPQuality] 初始化节点监听快照: " + JSON.stringify({ mode: currSnap.mode, groups: Object.keys(currSnap.selectMap || {}).length, global: currSnap.globalLeaf || currSnap.leaf || "" }));
       finish();
       return;
     }
@@ -951,6 +954,8 @@ async function main() {
       finish();
       return;
     }
+
+    console.log("[IPQuality] 检测到节点切换: " + change.groupName + " -> " + change.nodeName + (change.fromNode ? " (原: " + change.fromNode + ")" : ""));
 
     // 立即保存新快照，避免并发 tick 重复触发
     if (typeof $persistentStore !== "undefined") {

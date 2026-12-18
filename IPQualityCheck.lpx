@@ -2,8 +2,7 @@
 #!desc = 节点与当前出口 IP 质量综合检测：支持切换节点自动检测推送、手动节点检测可视化纯净度进度条、原生/住宅属性、IPv6 出口、主流 AI（ChatGPT/Claude/Gemini）与流媒体（Netflix/YouTube）解锁测试。
 #!author = 7QUcc
 #!homepage = https://github.com/7QUcc/loon-plugins
-#!icon = https://raw.githubusercontent.com/7QUcc/loon-plugins/main/icons/ip-quality.png
-#!source = 3cb60c3dc6186d9ed64bdd3d80fb73dbe6d998ad274ec0b7a7b8e2e09923c564, 6c332337e5489434277e42b8d65f25e8f4772a30f52704ac92e61fbfa71df30a
+#!icon = https://raw.githubusercontent.com/7QUcc/loon-plugins/main/icons/ip-quality.png?v=2
 #!system = iOS,iPadOS,macOS
 #!loon_version = 3.5.1(983)
 #!date = 2026-12-18
@@ -23,8 +22,8 @@ timeoutSec = select,5,8,10,15,type=number,tag=单接口超时（秒）,desc=单�
 notifyOnChange = switch,false,type=boolean,tag=网络切换自动通知,desc=切换 Wi-Fi 或蜂窝网络时自动检测当前出口 IP 并推送通知
 
 [Script]
-generic then script("https://raw.githubusercontent.com/7QUcc/loon-plugins/main/scripts/ip-quality.js", {${checkIPv6}, ${checkAI}, ${checkMedia}, ${maskIP}, ${ipapiKey}, ${timeoutSec}}) with tag="IP 质量检测", img_url="shield.lefthalf.filled.system", timeout=25
+generic then script("https://raw.githubusercontent.com/7QUcc/loon-plugins/main/scripts/ip-quality.js?v=2", {${checkIPv6}, ${checkAI}, ${checkMedia}, ${maskIP}, ${ipapiKey}, ${timeoutSec}}) with tag="IP 质量检测", img_url="shield.lefthalf.filled.system", timeout=25
 
-cron ${watchCron} then script("https://raw.githubusercontent.com/7QUcc/loon-plugins/main/scripts/ip-quality.js", {${watchPolicy}, ${checkAI}, ${checkMedia}, ${maskIP}, ${ipapiKey}, ${timeoutSec}}) with enable=${watchNodeSwitch}, tag="切节点自动检测", timeout=20
+cron ${watchCron} then script("https://raw.githubusercontent.com/7QUcc/loon-plugins/main/scripts/ip-quality.js?v=2", {${watchPolicy}, ${checkAI}, ${checkMedia}, ${maskIP}, ${ipapiKey}, ${timeoutSec}}) with enable=${watchNodeSwitch}, tag="切节点自动检测", timeout=20
 
-network-changed then script("https://raw.githubusercontent.com/7QUcc/loon-plugins/main/scripts/ip-quality.js", {${maskIP}, ${ipapiKey}, ${timeoutSec}}) with enable=${notifyOnChange}, tag="网络切换 IP 质量检测", timeout=20
+network-changed then script("https://raw.githubusercontent.com/7QUcc/loon-plugins/main/scripts/ip-quality.js?v=2", {${maskIP}, ${ipapiKey}, ${timeoutSec}}) with enable=${notifyOnChange}, tag="网络切换 IP 质量检测", timeout=20
