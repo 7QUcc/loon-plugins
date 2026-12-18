@@ -2,6 +2,7 @@
 #!desc = 将发往 10.7.0.1 的流量引入 Loon TUN 并回注本机协议栈，用于替代 LocalDevVPN（适配 SideStore、LiveContainer、StikDebug 等本机开发/侧载工具）。
 #!author = 7QUcc
 #!homepage = https://github.com/7QUcc/loon-plugins
+#!icon = https://raw.githubusercontent.com/7QUcc/loon-plugins/main/icons/loopback.png
 #!source = 1a396c25d9d197f0dcc6ce8a68c9afb728fb57008c7a8769942d55c1cf4c3490, 1084ac913265721da24bf96c1cbd6ef6dd83e727b1b4d292ccdd5731cb2680d7
 #!system = iOS,iPadOS
 #!loon_version = 3.5.3(1007)
